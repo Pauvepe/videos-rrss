@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Huella Urbana — Guiones de Grabación</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #f8f7f5;
+  color: #1a1a1a;
+  line-height: 1.5;
+  padding: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2rem;
+  margin-bottom: 6px;
+  letter-spacing: -0.5px;
+}
+.subtitle {
+  color: #888;
+  font-size: 0.95rem;
+  margin-bottom: 32px;
+  border-bottom: 2px solid #e0e0e0;
+  padding-bottom: 20px;
+}
+
+/* --- CARD --- */
+.card {
+  background: #fff;
+  border-radius: 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  overflow: hidden;
+}
+.card-header {
+  padding: 20px 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  user-select: none;
+  transition: background 0.15s;
+}
+.card-header:hover { background: #fafafa; }
+.card-header:active { background: #f5f5f5; }
+
+.card-number {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.6rem;
+  color: #ccc;
+  line-height: 1;
+  min-width: 30px;
+}
+.card-info { flex: 1; }
+.card-title {
+  font-weight: 900;
+  font-size: 1.1rem;
+  letter-spacing: -0.3px;
+}
+.card-type {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 3px 10px;
+  border-radius: 50px;
+  margin-top: 6px;
+}
+.type-viral { background: #1a1a1a; color: #fff; }
+.type-web { background: #e8e8e8; color: #555; }
+.type-edu { background: #fff3e0; color: #c77800; }
+
+.card-arrow {
+  font-size: 1.2rem;
+  color: #ccc;
+  transition: transform 0.25s;
+  margin-top: 4px;
+}
+.card.open .card-arrow { transform: rotate(90deg); }
+
+/* --- IDEA SECTION --- */
+.card-idea {
+  padding: 0 24px 16px 68px;
+  display: none;
+}
+.card.open .card-idea { display: block; }
+
+.idea-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #aaa;
+  margin-bottom: 6px;
+}
+.idea-text {
+  font-size: 0.92rem;
+  color: #444;
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+
+/* --- SCRIPT TOGGLE --- */
+.script-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: #1a1a1a;
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 16px;
+  transition: background 0.15s, transform 0.1s;
+}
+.script-toggle:hover { background: #333; }
+.script-toggle:active { transform: scale(0.97); }
+
+/* --- SCRIPT --- */
+.script-area {
+  display: none;
+  padding: 20px;
+  background: #fafafa;
+  border-radius: 12px;
+  margin-bottom: 8px;
+  border-left: 3px solid #d43;
+}
+.script-area.visible { display: block; }
+
+.cut-block {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px dashed #ddd;
+}
+.cut-block:last-child { border-bottom: none; margin-bottom: 0; }
+
+.stage-direction {
+  font-size: 0.78rem;
+  color: #999;
+  font-style: italic;
+  margin-bottom: 4px;
+}
+.line {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.line .keyword {
+  color: #d43;
+  font-size: 1.15rem;
+}
+.cut-label {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #bbb;
+  margin-top: 8px;
+}
+
+/* --- SECTION DIVIDERS --- */
+.section-label {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.3rem;
+  margin: 40px 0 16px;
+  padding-top: 20px;
+  border-top: 2px solid #e0e0e0;
+  color: #1a1a1a;
+}
+
+/* --- TABLET INFO --- */
+.tablet-info {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  margin-top: 40px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  border-left: 4px solid #d43;
+}
+.tablet-info h3 {
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+.tablet-info p {
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 8px;
+  line-height: 1.6;
+}
+
+/* responsive */
+@media (max-width: 600px) {
+  body { padding: 12px; }
+  h1 { font-size: 1.5rem; }
+  .card-header { padding: 16px; gap: 10px; }
+  .card-idea { padding: 0 16px 16px 50px; }
+}
+</style>
+</head>
+<body>
+
+<h1>Huella Urbana</h1>
+<p class="subtitle">Sesión de grabación — Guiones y planificación de contenidos</p>
+
+<!-- ======================= -->
+<!-- BLOQUE CRECIMIENTO RRSS -->
+<!-- ======================= -->
+<div class="section-label">Contenido para crecer en redes</div>
+
+<!-- VIDEO 1 -->
+<div class="card" onclick="toggleCard(this)">
+  <div class="card-header">
+    <div class="card-number">01</div>
+    <div class="card-info">
+      <div class="card-title">Pienso de súper vs pienso bueno vs alimentación natural</div>
+      <div class="card-type type-viral">VIRAL — Bad / Good / Great</div>
+    </div>
+    <div class="card-arrow">›</div>
+  </div>
+  <div class="card-idea">
+    <div class="idea-label">La idea</div>
+    <p class="idea-text">
+      Formato "Bad / Good / Great". Tres productos en pantalla con blur. Se desenfoca uno por uno. 
+      La persona reacciona con expresiones exageradas: mal → bien → increíble. 
+      <strong>Hook:</strong> En pantalla arriba pone "Pienso para tu perro" y abajo "Bad · Good · Great". 
+      Se sostienen las tres bolsas/productos borrosos. Se va revelando uno a uno.
+      <strong>Cámara en trípode.</strong> La persona tiene las manos libres para sostener bolsas.
+    </p>
+
+    <button class="script-toggle" onclick="event.stopPropagation(); toggleScript(this)">
+      📋 Ver guión completo
+    </button>
+
+    <div class="script-area">
+
+      <div class="cut-block">
+        <div class="stage-direction">(Sosteniendo 3 bolsas/productos a la altura del pecho. Los tres borrosos en edición. Cara seria mirando a cámara)</div>
+        <div class="line"><span class="keyword">Tres piensos.</span> Uno es basura. Otro es aceptable. Y otro es lo mejor que le puedes dar a tu perro.</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Se desvela el primero — pienso de supermercado. Cara de asco, negando con la cabeza)</div>
+        <div class="line"><span class="keyword">Este...</span> nooo. Mira los ingredientes. Lo primero que pone: cereales. Ni siquiera te dicen qué cereales. Tu perro no necesita esto.</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Se desvela el segundo — marca media. Gesto "más o menos" con la mano, ladeando cabeza)</div>
+        <div class="line"><span class="keyword">Este...</span> bueno, vale. Está mejor. Lleva algo de proteína animal, pero sigue teniendo mucho relleno. Un 5 sobre 10.</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Se desvela el tercero — producto que vendéis. Ojos abiertos, sonrisa grande, asintiendo mucho)</div>
+        <div class="line"><span class="keyword">ESTE.</span> Síííí. Mira. Primer ingrediente: pollo fresco deshidratado. Sin cereales. Sin porquerías. <em>Esto</em> es lo que tu perro necesita.</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Señalando a cámara con el producto ganador en la otra mano)</div>
+        <div class="line">Si quieres saber qué le estás dando a tu perro de verdad... <span class="keyword">síguenos.</span></div>
+        <div class="cut-label">✂️ fin</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- VIDEO 2 -->
+<div class="card" onclick="toggleCard(this)">
+  <div class="card-header">
+    <div class="card-number">02</div>
+    <div class="card-info">
+      <div class="card-title">Snacks que SÍ y snacks que NO para tu perro</div>
+      <div class="card-type type-viral">VIRAL — Formato nevera (sí / no)</div>
+    </div>
+    <div class="card-arrow">›</div>
+  </div>
+  <div class="card-idea">
+    <div class="idea-label">La idea</div>
+    <p class="idea-text">
+      En pantalla: a la izquierda un ❌ y a la derecha un ✅ (se edita después). 
+      La persona va cogiendo snacks sueltos uno por uno de la mesa y los "lanza" hacia un lado u otro. 
+      No mira a cámara, mira al producto y habla rápido, como el nutricionista. Frases cortísimas.
+      <strong>Hook:</strong> Arriba: "Snacks que le das a tu perro" — la persona sostiene dos snacks y niega con la cabeza.
+      <strong>Cámara en trípode.</strong>
+    </p>
+
+    <button class="script-toggle" onclick="event.stopPropagation(); toggleScript(this)">
+      📋 Ver guión completo
+    </button>
+
+    <div class="script-area">
+
+      <div class="cut-block">
+        <div class="stage-direction">(Sosteniendo dos snacks a la altura del pecho, negando con la cabeza. Cara seria)</div>
+        <div class="line"><span class="keyword">Snacks</span> que le das a tu perro. Unos son geniales. Otros son veneno lento.</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Coge un hueso de cuero prensado tipo rawhide. Lo levanta. Cara de asco)</div>
+        <div class="line"><span class="keyword">Hueso de cuero.</span> No. Son pegamento y químicos prensados. Tu perro se lo traga a trozos y puede obstruir el intestino.</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Coge una oreja de cerdo natural deshidratada. Sonríe)</div>
+        <div class="line"><span class="keyword">Oreja de cerdo natural.</span> Síííí. Un solo ingrediente. Le encanta morderla y le limpia los dientes.</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Coge un snack de colores tipo hueso de nudo. Gira el paquete para enseñar ingredientes)</div>
+        <div class="line"><span class="keyword">Estos de colorines.</span> Fuera. Colorantes artificiales, azúcares... esto no es comida, es plástico con sabor.</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Coge un nervio de ternera deshidratado. Asiente levantando cejas)</div>
+        <div class="line"><span class="keyword">Nervio de ternera.</span> 100%. Solo carne. Entretiene mucho rato y es proteína pura.</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Coge un stick dental de supermercado. Lo huele exageradamente. Cara rara)</div>
+        <div class="line"><span class="keyword">Sticks dentales del súper.</span> Mira los ingredientes. Cereales, subproductos, azúcar. ¿Limpiar dientes con azúcar? Nada de sentido.</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Coge un snack de pescado deshidratado. Asiente exageradamente)</div>
+        <div class="line"><span class="keyword">Pescado deshidratado.</span> De lo mejor. Omega 3, piel brillante, y a los perros les VUELVE LOCOS.</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Señala la mesa donde están todos los snacks buenos)</div>
+        <div class="line">La regla es fácil: si tiene <span class="keyword">un solo ingrediente</span>, probablemente sea bueno. Si tiene una lista larga... desconfía. Síguenos para más.</div>
+        <div class="cut-label">✂️ fin</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- VIDEO 3 -->
+<div class="card" onclick="toggleCard(this)">
+  <div class="card-header">
+    <div class="card-number">03</div>
+    <div class="card-info">
+      <div class="card-title">7 señales de que el pienso de tu perro es malo</div>
+      <div class="card-type type-edu">EDUCATIVO — Formato lista rápida</div>
+    </div>
+    <div class="card-arrow">›</div>
+  </div>
+  <div class="card-idea">
+    <div class="idea-label">La idea</div>
+    <p class="idea-text">
+      Estilo del nutricionista con los 7 vasos. La persona habla al lado (no mira a cámara), 
+      rápido, enérgico. Va levantando dedos con cada punto. En edición se pone "1/7", "2/7"... arriba.
+      <strong>Hook:</strong> Levanta 7 dedos (las dos manos) y arriba sale texto: "7 señales de que el pienso de tu perro es BASURA".
+      <strong>Cámara en trípode.</strong> Persona con las manos libres.
+    </p>
+
+    <button class="script-toggle" onclick="event.stopPropagation(); toggleScript(this)">
+      📋 Ver guión completo
+    </button>
+
+    <div class="script-area">
+
+      <div class="cut-block">
+        <div class="stage-direction">(Levanta 7 dedos. Cara seria. Mira al lado, no a cámara)</div>
+        <div class="line"><span class="keyword">Siete señales</span> de que el pienso de tu perro es basura.</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Levanta 1 dedo)</div>
+        <div class="line"><span class="keyword">Uno.</span> El primer ingrediente son cereales. Si ves maíz, trigo o arroz lo primero... tu perro está comiendo pan con sabor a carne.</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Levanta 2 dedos)</div>
+        <div class="line"><span class="keyword">Dos.</span> Pone "subproductos animales". ¿Qué es eso? Picos, plumas, pezuñas. Lo que nadie quiere.</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Levanta 3 dedos)</div>
+        <div class="line"><span class="keyword">Tres.</span> Tu perro tiene gases todo el día. No es gracioso. Es que no digiere lo que come.</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Levanta 4 dedos, baja un poco el tono como contando un secreto)</div>
+        <div class="line"><span class="keyword">Cuatro.</span> Hace cacas enormes. Cuanto más grande la caca, menos está aprovechando. La comida buena = cacas pequeñas y firmes.</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Levanta 5 dedos)</div>
+        <div class="line"><span class="keyword">Cinco.</span> Pelo apagado, sin brillo. Un perro bien alimentado tiene un pelo que brilla solo.</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Levanta 6 dedos, va subiendo la energía)</div>
+        <div class="line"><span class="keyword">Seis.</span> Se rasca mucho y no tiene pulgas. Muchas veces son intolerancias al pienso. Cambias la comida y desaparece.</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Levanta 7 dedos, máxima energía)</div>
+        <div class="line"><span class="keyword">Siete.</span> Le huele fatal la boca. No es normal. Es lo que come. Punto.</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Cruza los brazos, asiente despacio)</div>
+        <div class="line">Si tu perro tiene tres o más de estas... <span class="keyword">necesitas cambiar su alimentación.</span> Nosotros te ayudamos. Síguenos.</div>
+        <div class="cut-label">✂️ fin</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- VIDEO 4 -->
+<div class="card" onclick="toggleCard(this)">
+  <div class="card-header">
+    <div class="card-number">04</div>
+    <div class="card-info">
+      <div class="card-title">Cosas del súper que SÍ puedes darle a tu perro</div>
+      <div class="card-type type-viral">VIRAL — Estilo caminando / rápido</div>
+    </div>
+    <div class="card-arrow">›</div>
+  </div>
+  <div class="card-idea">
+    <div class="idea-label">La idea</div>
+    <p class="idea-text">
+      Estilo Patitas&Co. La persona habla rápido caminando por la tienda o de pie con productos en la mano. 
+      Cada producto lo levanta brevemente. Cortes rápidos. Estilo desenfadado.
+      <strong>Hook:</strong> "Cosas del supermercado que tu perro puede comer y no lo sabías" — levanta una sardina en lata.
+      <strong>Cámara en mano o trípode.</strong>
+    </p>
+
+    <button class="script-toggle" onclick="event.stopPropagation(); toggleScript(this)">
+      📋 Ver guión completo
+    </button>
+
+    <div class="script-area">
+
+      <div class="cut-block">
+        <div class="stage-direction">(Levanta una lata de sardinas. Cara de sorpresa exagerada)</div>
+        <div class="line">Cosas del <span class="keyword">supermercado</span> que tu perro puede comer y no lo sabías.</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Levanta sardinas en lata)</div>
+        <div class="line"><span class="keyword">Sardinas en lata.</span> Al natural, sin sal. Omega 3 a tope. Le pones una por encima del pienso y le va genial para la piel.</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Levanta un huevo)</div>
+        <div class="line"><span class="keyword">Huevo.</span> Cocido o en tortillita sin sal. Proteína perfecta. Dos o tres a la semana, fenomenal.</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Levanta un boniato)</div>
+        <div class="line"><span class="keyword">Boniato.</span> Cocido o al horno. Lleno de fibra y vitaminas. A los perros les encanta el sabor dulce.</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Levanta un yogur natural)</div>
+        <div class="line"><span class="keyword">Yogur natural sin azúcar.</span> Probióticos para el intestino. Una cucharada encima de la comida. Les flipaaaa.</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Levanta mejillones en lata)</div>
+        <div class="line"><span class="keyword">Mejillones.</span> Al natural. Articulaciones, omega 3. Lo mejor barato que le puedes dar.</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Se señala a sí mismo, sonríe)</div>
+        <div class="line">No todo tiene que ser caro para ser bueno. Pero si quieres lo mejor <span class="keyword">de verdad</span>... ya sabes dónde estamos. Síguenos.</div>
+        <div class="cut-label">✂️ fin</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- VIDEO 5 -->
+<div class="card" onclick="toggleCard(this)">
+  <div class="card-header">
+    <div class="card-number">05</div>
+    <div class="card-info">
+      <div class="card-title">¿Qué pasaría si le dieras comida natural a tu perro durante 30 días?</div>
+      <div class="card-type type-viral">VIRAL — Hook de curiosidad</div>
+    </div>
+    <div class="card-arrow">›</div>
+  </div>
+  <div class="card-idea">
+    <div class="idea-label">La idea</div>
+    <p class="idea-text">
+      Formato del tipo "¿qué pasaría si comieras X durante Y días?". La persona habla directa con energía, 
+      sin mirar a cámara (al lado). Mientras habla, va poniendo snacks encima de una bolsa de pienso natural 
+      como hook visual — va "construyendo una torre" de productos.
+      <strong>Hook:</strong> "¿Qué pasaría si le dieras comida natural a tu perro durante 30 días?" — mientras va colocando el primer snack.
+      <strong>Cámara en trípode.</strong>
+    </p>
+
+    <button class="script-toggle" onclick="event.stopPropagation(); toggleScript(this)">
+      📋 Ver guión completo
+    </button>
+
+    <div class="script-area">
+
+      <div class="cut-block">
+        <div class="stage-direction">(Coloca un snack encima de una bolsa de pienso. Mira al lado, no a cámara. Tono intrigante)</div>
+        <div class="line">¿Qué pasaría si le dieras <span class="keyword">comida natural</span> a tu perro durante 30 días?</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Coloca otro snack en la torre. Levanta un dedo)</div>
+        <div class="line"><span class="keyword">Primera semana.</span> Lo primero que notas: las cacas cambian. Más pequeñas, más firmes, menos olor. Eso es buena señal.</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Coloca otro. Levanta dos dedos)</div>
+        <div class="line"><span class="keyword">Segunda semana.</span> Más energía. No hiperactivo, sino... energía sana. Se le nota más contento.</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Coloca otro. Levanta tres dedos)</div>
+        <div class="line"><span class="keyword">Tercera semana.</span> El pelo empieza a cambiar. Más brillo, menos caspa. Se le nota por fuera lo que pasa por dentro.</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Coloca el último. Cuatro dedos. Sonríe amplio)</div>
+        <div class="line"><span class="keyword">Un mes.</span> Menos gases, mejor aliento, más vitalidad. Y tú piensas: ¿por qué no hice esto antes?</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Señala toda la torre de productos. Asiente)</div>
+        <div class="line">Todo esto lo puedes conseguir en <span class="keyword">huellaurbana.com</span>. En la bio tienes el link. Tu perro te lo agradecerá.</div>
+        <div class="cut-label">✂️ fin</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- VIDEO 6 -->
+<div class="card" onclick="toggleCard(this)">
+  <div class="card-header">
+    <div class="card-number">06</div>
+    <div class="card-info">
+      <div class="card-title">Evita estos 3 ingredientes en el pienso de tu perro</div>
+      <div class="card-type type-edu">EDUCATIVO — Formato "evita estos 3"</div>
+    </div>
+    <div class="card-arrow">›</div>
+  </div>
+  <div class="card-idea">
+    <div class="idea-label">La idea</div>
+    <p class="idea-text">
+      Igual que el del nutricionista que saca 3 dedos y dice "evita estos 3 alimentos". 
+      La persona saca 3 dedos, arriba sale el texto. Después va uno por uno, subiendo la intensidad.
+      <strong>Hook:</strong> Saca 3 dedos a cámara + texto arriba: "Evita estos 3 ingredientes si quieres a tu perro".
+      <strong>Cámara en trípode.</strong>
+    </p>
+
+    <button class="script-toggle" onclick="event.stopPropagation(); toggleScript(this)">
+      📋 Ver guión completo
+    </button>
+
+    <div class="script-area">
+
+      <div class="cut-block">
+        <div class="stage-direction">(Saca 3 dedos a cámara. Cara seria, ceño fruncido)</div>
+        <div class="line"><span class="keyword">Tres ingredientes</span> que si los ves en el pienso de tu perro... tíralo a la basura.</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Levanta 1 dedo. Tono firme)</div>
+        <div class="line"><span class="keyword">BHA y BHT.</span> Son conservantes artificiales. Se usan en piensos baratos. Están prohibidos en comida humana en muchos países. Pero en pienso para perros... ahí siguen.</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Levanta 2 dedos. Sube la intensidad)</div>
+        <div class="line"><span class="keyword">Harina de subproductos.</span> Suena bien, ¿no? Es lo que sobra: picos, plumas, vísceras de baja calidad. Todo triturado para que no lo veas.</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Levanta 3 dedos. Máxima energía, casi enfadado)</div>
+        <div class="line"><span class="keyword">Azúcar.</span> Sí. Hay piensos que llevan azúcar. ¿Para qué? Para que el perro se enganche al sabor. No por su salud. Por negocio.</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Baja las manos. Tono más tranquilo, cercano)</div>
+        <div class="line">Gira el paquete. Lee los ingredientes. Si ves alguno de estos tres... <span class="keyword">cambia.</span> Tu perro come lo que tú decides. Síguenos para más.</div>
+        <div class="cut-label">✂️ fin</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ========================= -->
+<!-- BLOQUE PROMOCION WEB     -->
+<!-- ========================= -->
+<div class="section-label">Contenido para promocionar la web</div>
+
+<!-- VIDEO 7 -->
+<div class="card" onclick="toggleCard(this)">
+  <div class="card-header">
+    <div class="card-number">07</div>
+    <div class="card-info">
+      <div class="card-title">Ya tenemos tienda online — Tour rápido por la web</div>
+      <div class="card-type type-web">WEB — Lanzamiento tienda online</div>
+    </div>
+    <div class="card-arrow">›</div>
+  </div>
+  <div class="card-idea">
+    <div class="idea-label">La idea</div>
+    <p class="idea-text">
+      Dos partes. <strong>Parte 1:</strong> Persona hablando a cámara en la tienda anunciando la web (5 seg). 
+      <strong>Parte 2:</strong> Grabación de pantalla del móvil navegando por la web, con voz en off encima. 
+      La parte 2 la puedes grabar tú solo después.
+      <strong>Hook:</strong> La persona abre las manos tipo "sorpresa" + texto arriba: "YA ESTAMOS ONLINE 🐾".
+    </p>
+
+    <button class="script-toggle" onclick="event.stopPropagation(); toggleScript(this)">
+      📋 Ver guión completo
+    </button>
+
+    <div class="script-area">
+
+      <div class="cut-block">
+        <div class="stage-direction">(Abre las manos tipo "tachán". Sonrisa grande. Mira a cámara)</div>
+        <div class="line">Ya podéis comprar <span class="keyword">desde casa.</span> Tenemos tienda online. Os enseño.</div>
+        <div class="cut-label">✂️ corte → pasa a grabación de pantalla</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(PANTALLA: Se ve la home de la web. Dedo navegando)</div>
+        <div class="line"><span class="keyword">Esta es la web.</span> Aquí tenéis todo. Piensos, snacks naturales, accesorios... todo lo que tenemos en tienda, pero sin moveros del sofá.</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(PANTALLA: Entra en una categoría, por ejemplo "Perros" → "Alimentación")</div>
+        <div class="line">Podéis filtrar por <span class="keyword">perro o gato</span>, por tipo de producto, por marca. Fácil y rápido.</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(PANTALLA: Clica en un producto, enseña la ficha)</div>
+        <div class="line">Cada producto tiene su <span class="keyword">descripción completa</span>, ingredientes, para qué sirve. No compras a ciegas.</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(PANTALLA: Carrito → Checkout)</div>
+        <div class="line">Añades al carrito, eliges envío y listo. <span class="keyword">En pocos días lo tienes en casa.</span></div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Vuelve a la persona en tienda. Señala abajo como apuntando al link en bio)</div>
+        <div class="line"><span class="keyword">huellaurbana.com</span>. El link lo tenéis en la bio. A por ello.</div>
+        <div class="cut-label">✂️ fin</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- VIDEO 8 -->
+<div class="card" onclick="toggleCard(this)">
+  <div class="card-header">
+    <div class="card-number">08</div>
+    <div class="card-info">
+      <div class="card-title">Unboxing de un pedido de nuestra propia web</div>
+      <div class="card-type type-web">WEB — Unboxing / confianza</div>
+    </div>
+    <div class="card-arrow">›</div>
+  </div>
+  <div class="card-idea">
+    <div class="idea-label">La idea</div>
+    <p class="idea-text">
+      Preparáis un paquete como si fuera un pedido real. Se abre en cámara mostrando el packaging, 
+      los productos, y algún detalle especial (nota, muestra gratis, etc). 
+      <strong>Hook:</strong> Caja cerrada en el centro de la mesa. Texto: "¿Qué llega cuando pides en huellaurbana.com?".
+      <strong>Cámara en trípode, plano cenital si es posible (desde arriba) o de frente a la mesa.</strong>
+    </p>
+
+    <button class="script-toggle" onclick="event.stopPropagation(); toggleScript(this)">
+      📋 Ver guión completo
+    </button>
+
+    <div class="script-area">
+
+      <div class="cut-block">
+        <div class="stage-direction">(Manos al lado de la caja cerrada. No se ve la cara, solo manos y caja)</div>
+        <div class="line"><span class="keyword">Ha llegado un pedido</span> de huellaurbana.com. Vamos a abrirlo.</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Abre la caja despacio. Saca el primer producto)</div>
+        <div class="line">Lo primero... <span class="keyword">(nombre del producto)</span>. Uno de nuestros más vendidos. (Se enrolla un poco sobre por qué es bueno)</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Saca el segundo producto)</div>
+        <div class="line">Y aquí tenemos... <span class="keyword">(nombre del producto)</span>. (Se enrolla brevemente)</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Saca el tercer producto o detalle sorpresa)</div>
+        <div class="line">Y esto... <span class="keyword">un regalito.</span> (Si hay nota personalizada, muestra gratis, etc.) Con cada pedido siempre hay un detallito extra.</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Plano de todos los productos en la mesa, bien colocados)</div>
+        <div class="line">Todo esto lo puedes pedir en <span class="keyword">huellaurbana.com</span>. Link en bio.</div>
+        <div class="cut-label">✂️ fin</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- VIDEO 9 -->
+<div class="card" onclick="toggleCard(this)">
+  <div class="card-header">
+    <div class="card-number">09</div>
+    <div class="card-info">
+      <div class="card-title">Perder peso / Ganar músculo — versión perro</div>
+      <div class="card-type type-viral">VIRAL — Formato dos columnas con gestos</div>
+    </div>
+    <div class="card-arrow">›</div>
+  </div>
+  <div class="card-idea">
+    <div class="idea-label">La idea</div>
+    <p class="idea-text">
+      Igual que el del nutricionista con "Perder grasa / Ganar músculo". Aquí: "Tu perro tiene sobrepeso / Tu perro necesita energía". 
+      La persona con las dos manos abiertas va haciendo palmada al centro. Se edita con imágenes a cada lado.
+      <strong>Hook:</strong> Texto arriba "Sobrepeso 🐕 / Más energía 🐕" y la persona con las manos abiertas.
+      <strong>Cámara en trípode.</strong> Solo se necesitan manos y gestos.
+    </p>
+
+    <button class="script-toggle" onclick="event.stopPropagation(); toggleScript(this)">
+      📋 Ver guión completo
+    </button>
+
+    <div class="script-area">
+
+      <div class="cut-block">
+        <div class="stage-direction">(Manos abiertas a los lados. Mira al frente, no a cámara)</div>
+        <div class="line">Tu perro tiene <span class="keyword">sobrepeso</span>... o necesita más <span class="keyword">energía.</span> Esto es lo que tiene que comer.</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Palmada al centro. En edición: imagen de pienso light a la izq, pienso alto en proteína a la der)</div>
+        <div class="line"><span class="keyword">Pienso.</span> Sobrepeso: light, bajo en grasa. Energía: alto en proteína y grasa.</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Palmada. Imagen de verduras a la izq, carne deshidratada a la der)</div>
+        <div class="line"><span class="keyword">Snacks.</span> Sobrepeso: verduras deshidratadas, poquitas calorías. Energía: carne deshidratada, proteína pura.</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Palmada. Imagen de paseo a la izq, juguete de morder a la der)</div>
+        <div class="line"><span class="keyword">Extra.</span> Sobrepeso: más paseo, menos premios. Energía: comida de calidad y juego activo.</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Junta las dos manos. Asiente)</div>
+        <div class="line">Todo esto lo encontráis en la tienda y en <span class="keyword">huellaurbana.com</span>. Síguenos para más.</div>
+        <div class="cut-label">✂️ fin</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- VIDEO 10 -->
+<div class="card" onclick="toggleCard(this)">
+  <div class="card-header">
+    <div class="card-number">10</div>
+    <div class="card-info">
+      <div class="card-title">Pienso para gato — Bad / Good / Great</div>
+      <div class="card-type type-viral">VIRAL — Bad / Good / Great versión gato</div>
+    </div>
+    <div class="card-arrow">›</div>
+  </div>
+  <div class="card-idea">
+    <div class="idea-label">La idea</div>
+    <p class="idea-text">
+      Mismo formato que el vídeo 01 pero para gatos. Importante tener variedad de contenido gato porque es otro público. 
+      <strong>Hook:</strong> "Pienso para gato — Bad · Good · Great" + tres productos borrosos.
+      <strong>Cámara en trípode.</strong>
+    </p>
+
+    <button class="script-toggle" onclick="event.stopPropagation(); toggleScript(this)">
+      📋 Ver guión completo
+    </button>
+
+    <div class="script-area">
+
+      <div class="cut-block">
+        <div class="stage-direction">(Sosteniendo 3 productos de gato. Borrosos en edición. Cara seria)</div>
+        <div class="line"><span class="keyword">Tres piensos para gato.</span> Uno es pésimo. Otro pasa. Y otro es una maravilla.</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Se desvela el malo. Niega con la cabeza lentamente)</div>
+        <div class="line"><span class="keyword">Este...</span> el gato necesita proteína animal. Esto es mayoritariamente cereal. Un gato es carnívoro estricto. No puede vivir de esto.</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Se desvela el medio. Gesto "más o menos")</div>
+        <div class="line"><span class="keyword">Este...</span> mejor. Tiene más carne. Pero sigue con bastante relleno y algunos conservantes que no hacen falta.</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Se desvela el bueno. Ojos abiertos, asiente mucho, sonríe)</div>
+        <div class="line"><span class="keyword">ESTE.</span> Proteína animal de calidad, sin cereales, con taurina. Tu gato necesita esto para vivir más y mejor.</div>
+        <div class="cut-label">✂️ corte</div>
+      </div>
+
+      <div class="cut-block">
+        <div class="stage-direction">(Abraza el producto bueno exageradamente)</div>
+        <div class="line">Tu gato come lo que tú eliges. <span class="keyword">Elige bien.</span> Síguenos.</div>
+        <div class="cut-label">✂️ fin</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ========================= -->
+<!-- TABLET INFO              -->
+<!-- ========================= -->
+<div class="tablet-info">
+  <h3>Cómo usar la tablet en la grabación</h3>
+  <p><strong>1.</strong> Abre este HTML en la tablet (desde un archivo o un link).</p>
+  <p><strong>2.</strong> Clica en el vídeo que vas a grabar. Se abre la idea.</p>
+  <p><strong>3.</strong> Clica en "Ver guión completo". Aparece el guión con cortes.</p>
+  <p><strong>4.</strong> Pon la tablet al lado de la cámara, a la altura de los ojos de la persona. Así miran "al lado" (leen el guión) sin mirar directamente a cámara — queda natural.</p>
+  <p><strong>5.</strong> Cada bloque tiene un <strong>✂️ corte</strong>. Cuando llegan al corte, tú paras, reencuadras si hace falta, y siguen al siguiente bloque.</p>
+  <p><strong>6.</strong> En las partes donde la persona debe enrollarse un poco, está indicado. Déjales que improvisen sobre lo que pone — no hace falta que lo lean literal.</p>
+  <p><strong>7.</strong> Las palabras en <span style="color:#d43;font-weight:700;">rojo</span> son las palabras clave que se ven primero y sirven de "trigger" para saber qué viene ahora.</p>
+</div>
+
+
+<script>
+function toggleCard(card) {
+  card.classList.toggle('open');
+}
+function toggleScript(btn) {
+  const area = btn.nextElementSibling;
+  area.classList.toggle('visible');
+  btn.textContent = area.classList.contains('visible') ? '📋 Ocultar guión' : '📋 Ver guión completo';
+}
+</script>
+</body>
+</html>
